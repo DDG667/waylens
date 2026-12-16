@@ -1,0 +1,94 @@
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "crates/waylens-core",
+    "crates/waylens-ipc",
+    "crates/waylens-wayland",
+    "crates/waylens-ocr",
+    "crates/waylens-translate",
+    "crates/waylens-storage",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "fs", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "socks", "stream"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+imageproc = { version = "0.25", default-features = false }
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "tracing", "download-binaries", "tls-native", "copy-dylibs", "api-31"] }
+wayland-client = "0.31.15"
+wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"] }
+wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
+gtk4 = { version = "0.11.5", features = ["v4_14"] }
+libadwaita = { version = "0.9.2", features = ["v1_5"] }
+gtk4-layer-shell = "0.9.0"
+pangocairo = "0.22"
+async-channel = "2"
+rusqlite = { version = "0.32", features = ["bundled"] }
+dirs = "6"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+urlencoding = "2"
+libc = "0.2"
+futures-util = "0.3"
+async-trait = "0.1"
+tempfile = "3"
+ksni = "0.3.9"
+notify = "8"
+
+[package]
+name = "waylens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Native Wayland/niri screen translator with local PP-OCR, click-through overlay, live watch, and VLM support"
+repository = "https://github.com/DDG667/waylens"
+
+[features]
+default = ["layer-shell"]
+layer-shell = ["dep:gtk4-layer-shell"]
+cuda = ["waylens-ocr/cuda"]
+
+[dependencies]
+waylens-core = { path = "crates/waylens-core" }
+waylens-ipc = { path = "crates/waylens-ipc" }
+waylens-wayland = { path = "crates/waylens-wayland" }
+waylens-ocr = { path = "crates/waylens-ocr" }
+waylens-translate = { path = "crates/waylens-translate" }
+waylens-storage = { path = "crates/waylens-storage" }
+anyhow.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+clap.workspace = true
+gtk4.workspace = true
+libadwaita.workspace = true
+gtk4-layer-shell = { workspace = true, optional = true }
+pangocairo.workspace = true
+async-channel.workspace = true
+image.workspace = true
+dirs.workspace = true
+ksni.workspace = true
+notify.workspace = true
+futures-util.workspace = true
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

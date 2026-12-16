@@ -1,0 +1,12 @@
+[Unit]
+Description=WayLens Wayland Screen Translator Daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/waylens daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

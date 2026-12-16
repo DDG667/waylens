@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=WayLens
+GenericName=Wayland Screen Translator
+Comment=Translate screen regions, subtitles, and comics natively on Wayland
+Exec=waylens settings
+Icon=accessories-dictionary
+Terminal=false
+Categories=Utility;Translation;
+StartupNotify=true
+Actions=Capture;Overlay;Watch;History;
+
+[Desktop Action Capture]
+Name=框选翻译 (Capture)
+Exec=waylens capture
+
+[Desktop Action Overlay]
+Name=原地覆盖 (Overlay)
+Exec=waylens overlay
+
+[Desktop Action Watch]
+Name=实时监控 (Watch)
+Exec=waylens watch
+
+[Desktop Action History]
+Name=翻译历史 (History)
+Exec=waylens history

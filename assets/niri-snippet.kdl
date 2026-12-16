@@ -1,0 +1,21 @@
+// Add to ~/.config/niri/config.kdl
+
+spawn-at-startup "waylens" "daemon"
+
+binds {
+    Mod+T { spawn "waylens" "capture"; }
+    Mod+Ctrl+T { spawn "waylens" "selection"; }
+    // Phase 2 modes:
+    Mod+Shift+T { spawn "waylens" "overlay"; }
+    Mod+Alt+T { spawn "waylens" "watch"; }
+}
+
+layer-rule {
+    match namespace="^waylens-(overlay|subtitle|watch-frame)$"
+    block-out-from "screen-capture"
+}
+
+window-rule {
+    match app-id="^io\\.github\\.waylens\\..*$"
+    open-floating true
+}

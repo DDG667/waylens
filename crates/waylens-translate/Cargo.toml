@@ -1,0 +1,17 @@
+[package]
+name = "waylens-translate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+waylens-core = { path = "../waylens-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+urlencoding.workspace = true
+tracing.workspace = true

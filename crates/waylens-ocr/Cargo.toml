@@ -1,0 +1,22 @@
+[package]
+name = "waylens-ocr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+cuda = ["ort/cuda"]
+
+[dependencies]
+waylens-core = { path = "../waylens-core" }
+anyhow.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+futures-util.workspace = true
+image.workspace = true
+imageproc.workspace = true
+ort.workspace = true
+sha2.workspace = true
+hex.workspace = true
+tracing.workspace = true

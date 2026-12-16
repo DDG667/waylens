@@ -1,0 +1,26 @@
+# Maintainer: WayLens Contributors
+pkgname=waylens
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Native Wayland/niri screen translator with local PP-OCR, click-through overlay, live watch, and VLM support"
+arch=('x86_64')
+license=('MIT')
+depends=('gtk4' 'libadwaita' 'gtk4-layer-shell' 'wl-clipboard')
+makedepends=('cargo')
+source=()
+sha256sums=()
+
+build() {
+    cd "$startdir/.."
+    export CARGO_TARGET_DIR="$startdir/target"
+    cargo build --release --locked --features layer-shell
+}
+
+package() {
+    cd "$startdir/.."
+    install -Dm755 "$startdir/target/release/waylens" "$pkgdir/usr/bin/waylens"
+    install -Dm644 "assets/io.github.waylens.desktop" "$pkgdir/usr/share/applications/io.github.waylens.desktop"
+    install -Dm644 "assets/waylens.service" "$pkgdir/usr/lib/systemd/user/waylens.service"
+    install -Dm644 "assets/niri-snippet.kdl" "$pkgdir/usr/share/doc/waylens/niri-snippet.kdl"
+    install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

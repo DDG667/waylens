@@ -1,0 +1,8 @@
+/target
+packaging/pkg
+packaging/src
+packaging/target
+*.pkg.tar.*
+*.part
+.DS_Store
+*.swp
